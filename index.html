@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Injel</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --bg-white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-gray: #a0a0a0;
+            --accent: #d4a373;
+            --soft-gold: rgba(212, 163, 115, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'optima', 'Segoe UI', serif;
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- FIXED BACKGROUND ELEMENTS --- */
+        
+        /* The Breathing Aura */
+        .aura {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, var(--soft-gold) 0%, transparent 70%);
+            animation: breathe 10s ease-in-out infinite;
+            z-index: -2;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.4; }
+            50% { transform: scale(1.3); opacity: 0.7; }
+        }
+
+        /* Fixed Centered Watermark */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 18vw;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.015); /* Extremely subtle */
+            text-transform: uppercase;
+            letter-spacing: 15px;
+            pointer-events: none;
+            z-index: -1;
+            user-select: none;
+            white-space: nowrap;
+            transition: transform 0.2s ease-out;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .stage {
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .card {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .card.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 7vw, 3.8rem);
+            font-weight: 300;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .divider {
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+            margin: 40px auto;
+            transition: width 1.2s ease;
+        }
+
+        .card.active .divider { width: 65px; }
+
+        .message-box {
+            font-size: 1.25rem;
+            line-height: 2;
+            font-weight: 300;
+            color: var(--text-dark);
+            margin: 25px 0;
+            padding: 0 30px;
+        }
+
+        .sub-text {
+            color: var(--text-gray);
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .nav-btn {
+            background: none;
+            border: 1px solid transparent;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            cursor: pointer;
+            margin-top: 50px;
+            padding: 15px 35px;
+            transition: all 0.4s;
+            outline: none;
+        }
+
+        .nav-btn:hover {
+            border: 1px solid var(--accent);
+            letter-spacing: 6px;
+            background-color: rgba(212, 163, 115, 0.02);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="aura"></div>
+    <div class="watermark" id="bgName">ANGEL</div>
+
+    <div class="stage">
+        <div class="card active" id="p1">
+            <span class="sub-text">A LITTLE GIFT FOR YOU</span>
+            <h1>Happy Birthday,<br>Injelriss.</h1>
+            <div class="divider"></div>
+            <button class="nav-btn" onclick="showPage(2)">Open Misids ko 4 u</button>
+        </div>
+
+        <div class="card" id="p2">
+            <h1>Henlu Everything.</h1>
+            <div class="message-box">
+                hapi bertdey 2 u and 2 ur family
+                injoy and have fun sore leyt pero hafi hafi bertdey 2 u!
+            </div>
+            <div class="divider"></div>
+            <button class="nav-btn" onclick="showPage(3)">Awa magic</button>
+        </div>
+
+        <div class="card" id="p3">
+            <h1>Diba Magic hahaha</h1>
+            <p class="message-box">chat ka lang if you need ka-talk or something.
+              hinay lang sa tag- de jok hahaha
+              ingats ka lagi, happy birthday ulit!
+            </p>
+            <div class="divider"></div>
+            <button class="nav-btn" onclick="showPage(1)">Start Over</button>
+        </div>
+    </div>
+
+    <script>
+        function shootConfetti() {
+            const colors = ['#d4a373', '#ffffff', '#f4f1de'];
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: colors,
+                scalar: 0.8
+            });
+        }
+
+        function showPage(num) {
+            const cards = document.querySelectorAll('.card');
+            
+            // Trigger confetti on the final page
+            if (num === 3) {
+                setTimeout(shootConfetti, 500);
+            }
+
+            cards.forEach(card => {
+                card.classList.remove('active');
+                card.style.opacity = '0';
+            });
+
+            setTimeout(() => {
+                const activeCard = document.getElementById('p' + num);
+                activeCard.classList.add('active');
+                setTimeout(() => {
+                    activeCard.style.opacity = '1';
+                }, 50);
+            }, 400);
+        }
+
+        // Mouse Parallax for the Background Name
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.015;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.015;
+            const bgName = document.getElementById('bgName');
+            bgName.style.transform = `translate(calc(-50% + ${moveX}px), calc(-50% + ${moveY}px))`;
+        });
+
+        // Touch support for parallax
+        document.addEventListener('touchmove', (e) => {
+            const touch = e.touches[0];
+            const moveX = (touch.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (touch.clientY - window.innerHeight / 2) * 0.01;
+            const bgName = document.getElementById('bgName');
+            bgName.style.transform = `translate(calc(-50% + ${moveX}px), calc(-50% + ${moveY}px))`;
+        });
+    </script>
+</body>
+</html>
